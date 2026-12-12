@@ -9,6 +9,3 @@ permissions:
 jobs:
   ci:
     uses: Maria-Cacau/Maria-Cacau-Actions/.github/workflows/assets-ci.yml@v2
-    # with:
-    #   resources: resources
-    #   tests-dir: tests
