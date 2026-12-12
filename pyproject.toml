@@ -1,0 +1,46 @@
+[build-system]
+requires = ["hatchling", "hatch-vcs"]
+build-backend = "hatchling.build"
+
+[project]
+name = "maria-cacau-assets"
+dynamic = ["version"]
+description = "Assets of the Maria Cacau app: images and fonts, as typed enums."
+readme = "README.md"
+requires-python = ">=3.13"
+license = "CC-BY-NC-4.0"
+license-files = ["LICENSE"]
+authors = [{name = "Gui Reis", email = "gui.sreis25@gmail.com"}]
+classifiers = [
+    "Programming Language :: Python :: 3.13",
+    "Typing :: Typed",
+]
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/Maria-Cacau/MC-Assets"
+
+[project.optional-dependencies]
+test = ["fonttools==4.69.1", "pytest", "build"]
+
+[tool.hatch.version]
+source = "vcs"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/maria_cacau_assets"]
+# Generated before the build and git-ignored, so it must be listed to ship.
+artifacts = ["src/maria_cacau_assets/_generated.py"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"resources" = "maria_cacau_assets/resources"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["slow: generates, builds and installs the package in a temporary virtualenv"]
+
+[tool.isort]
+profile = "black"
+known_first_party = ["maria_cacau_assets"]
+
+[tool.ruff.lint.per-file-ignores]
+"__init__.py" = ["F401"]

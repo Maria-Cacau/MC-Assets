@@ -1,3 +1,12 @@
 .DS_Store
 dist/
 docs/
+
+# Generated at build time from resources/
+src/maria_cacau_assets/_generated.py
+__pycache__/
+*.py[cod]
+.venv/
+build/
+*.egg-info/
+.pytest_cache/
