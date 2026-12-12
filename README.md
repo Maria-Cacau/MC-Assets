@@ -53,13 +53,13 @@ wheel.
 ## How it is built
 
 `src/maria_cacau_assets/_generated.py` (the enums) is **generated and not committed**: run
-`python generate.py --language python` (CI runs exactly that, as an explicit step before the tests and the
+`python scripts/generate.py --language python` (CI runs exactly that, as an explicit step before the tests and the
 build). The build itself (hatchling + hatch-vcs) has no hook and `maria-cacau-assets` has no runtime
-dependency; `fonttools`, used by `generate.py` to read each font's family name, is in the `test` extra.
+dependency; `fonttools`, used by `scripts/generate.py` to read each font's family name, is in the `test` extra.
 
 The generator is split in two steps so other languages can reuse it: `scan(resources_dir)` returns a
 language-neutral catalog (kind, logical name, case name, relative path and, for fonts, the family),
-and `render_python(catalog)` writes the module. `python generate.py --json` prints the catalog.
+and `render_python(catalog)` writes the module. `python scripts/generate.py --json` prints the catalog.
 
 **Cross-language contract:** the same catalog will feed a future Swift module with the same names,
 exposing `path()`, `readBytes()` and `family`.
@@ -69,11 +69,11 @@ exposing `path()`, `readBytes()` and `family`.
 ```bash
 python -m venv .venv && source .venv/bin/activate
 pip install -e ".[test]"
-python generate.py --language python
+python scripts/generate.py --language python
 pytest                       # add -m "not slow" to skip the wheel build/install tests
 ```
 
-The slow end-to-end test runs `generate.py` itself.
+The slow end-to-end test runs `scripts/generate.py` itself.
 An editable install resolves `path()` to the repository's `resources/` folder; an installed wheel
 resolves it to the packaged copy.
 

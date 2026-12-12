@@ -8,7 +8,7 @@ import pytest
 from fontTools.fontBuilder import FontBuilder
 
 ROOT = Path(__file__).resolve().parent.parent
-GENERATE = ROOT / "generate.py"
+GENERATE = ROOT / "scripts" / "generate.py"
 
 _spec = importlib.util.spec_from_file_location("maria_cacau_assets_generate_script", GENERATE)
 generate = importlib.util.module_from_spec(_spec)

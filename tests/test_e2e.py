@@ -1,6 +1,6 @@
 """Generates the enums, builds the real wheel and installs it, as a consumer app would.
 
-It runs ``generate.py`` first, the same command CI runs.
+It runs ``scripts/generate.py`` first, the same command CI runs.
 """
 
 
@@ -45,7 +45,7 @@ def make_venv(path: Path) -> Path:
 
 @pytest.fixture(scope="module", autouse=True)
 def generated():
-    run(sys.executable, str(ROOT / "generate.py"), "--language", "python", cwd=ROOT)
+    run(sys.executable, str(ROOT / "scripts" / "generate.py"), "--language", "python", cwd=ROOT)
     assert GENERATED.is_file()
 
 

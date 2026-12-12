@@ -4,8 +4,8 @@
 ``render_python`` turns that catalog into the ``_generated.py`` module. Other
 languages render the same catalog, so every platform exposes the same names.
 
-    python generate.py --language python
-    python generate.py --json
+    python scripts/generate.py --language python
+    python scripts/generate.py --json
 """
 
 from __future__ import annotations
@@ -138,7 +138,7 @@ def render_python(catalog: list[dict]) -> str:
 RENDERERS = {"python": render_python}
 
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_OUTPUTS = {"python": ROOT / "src" / "maria_cacau_assets" / "_generated.py"}
 
 
