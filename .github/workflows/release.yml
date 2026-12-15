@@ -11,7 +11,7 @@ jobs:
     permissions:
       contents: write
       pull-requests: read
-    uses: Maria-Cacau/Maria-Cacau-Actions/.github/workflows/assets-release.yml@v2
+    uses: Maria-Cacau/Maria-Cacau-Actions/.github/workflows/assets-release.yml@v3
     secrets:
       actions-bot-private-key: ${{ secrets.KINGS_ACTIONS_BOT_PRIVATE_KEY }}
 
