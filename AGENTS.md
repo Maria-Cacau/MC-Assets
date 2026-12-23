@@ -5,7 +5,7 @@
 
 ## Regras
 
-- README e textos do repo em **inglês**; PR na língua dos PRs da Maria Cacau (skill `git-flow`).
+- README e textos do repo em **português**; PR na língua dos PRs da Maria Cacau (skill `git-flow`).
 - Pastas em `resources/` (fonte única): `svg/` (só guardado), `assets/` (enum `MCImage`), `fonts/<família>/` (enum `MCFont`). A versão vem da tag (`x.y.z`, sem prefixo; hatch-vcs, nenhuma versão em arquivo).
 
 ## Pacote Python (`maria-cacau-assets`, import `maria_cacau_assets`)

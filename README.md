@@ -1,85 +1,74 @@
 # MC-Assets
 
-Central home of the Maria Cacau assets: SVGs, images and fonts, shared by every app (Python today,
-Swift later).
+[![Version](https://img.shields.io/pypi/v/maria-cacau-assets?label=version&color=orange)](https://pypi.org/project/maria-cacau-assets/)
+![Python](https://img.shields.io/badge/python-3.13+-blue?logo=python)
+[![License](https://img.shields.io/badge/license-CC%20BY--NC%204.0-brightgreen)](https://github.com/Maria-Cacau/MC-Assets/blob/main/LICENSE)
 
-## Install
+Imagens, ícones e fontes da Maria Cacau num pacote Python, para todos os apps usarem os mesmos arquivos.
+
+<details>
+<summary>Índice</summary>
+
+- [Instalar](#instalar)
+- [Uso rápido](#uso-rápido)
+- [O que tem aqui](#o-que-tem-aqui)
+- [Adicionar um arquivo](#adicionar-um-arquivo)
+
+</details>
+
+## Instalar
+
+Precisa do Python 3.13 ou mais novo. O pacote não instala mais nada.
 
 ```bash
 pip install maria-cacau-assets
 ```
 
-The version is the git tag (`x.y.z`). The wheel carries `resources/` inside the package and has no
-runtime dependency.
-
-## Usage
+## Uso rápido
 
 ```python
-from PyQt6.QtGui import QFontDatabase
 from maria_cacau_assets import MCFont, MCImage
 
-MCImage.LOGO_ICONE_PNG.path()          # pathlib.Path to the file
-MCImage.LOGO_ICONE_PNG.read_bytes()    # file content
-MCImage.LOGO_ICONE_PNG.asset_name      # "logo-icone"
+MCImage.LOGO_ICONE_PNG.path()        # caminho do arquivo
+MCImage.LOGO_ICONE_PNG.read_bytes()  # conteúdo do arquivo
 
-QFontDatabase.addApplicationFont(str(MCFont.CASCADIA_CODE.path()))
-MCFont.CASCADIA_CODE.family            # "Cascadia Code", the name Qt registers
+MCFont.CASCADIA_CODE.path()          # caminho da fonte
+MCFont.CASCADIA_CODE.family          # "Cascadia Code", o nome que o Qt registra
 ```
 
-`MCImage` has one member per file in `resources/assets/`; `MCFont` has one per family folder in
-`resources/fonts/<family>/` (license files are ignored). SVGs in `resources/svg/` ship in the wheel
-but have no enum. The core has no Qt dependency: it only hands out paths and bytes.
+## O que tem aqui
 
-### How cases are named
+| Pasta | Conteúdo | No código |
+|---|---|---|
+| [`resources/assets/`](https://github.com/Maria-Cacau/MC-Assets/tree/main/resources/assets) | Imagens e ícones do app | `MCImage` |
+| [`resources/fonts/`](https://github.com/Maria-Cacau/MC-Assets/tree/main/resources/fonts) | Uma pasta por fonte | `MCFont` |
+| [`resources/svg/`](https://github.com/Maria-Cacau/MC-Assets/tree/main/resources/svg) | Ícones em vetor | Só os arquivos |
 
-The file stem in kebab-case becomes UPPER_SNAKE: `arrow-left` is `ARROW_LEFT`. When two files of the
-same enum share a stem, the extension is appended to each of them: `logo-icone.png`, `.ico` and
-`.icns` are `LOGO_ICONE_PNG`, `LOGO_ICONE_ICO` and `LOGO_ICONE_ICNS`. A stem with no twin has no
-extension. Any other collision, or a name that is not a valid identifier after the conversion, fails
-the build with a clear message.
+## Adicionar um arquivo
 
-## Layout
-
-| Folder | Content |
-|---|---|
-| `resources/svg/` | Vector icons and illustrations (stored only) |
-| `resources/assets/` | Raster images and app icons (`MCImage`) |
-| `resources/fonts/` | One folder per font family (`MCFont`); only fonts whose license allows redistribution: this repository is public |
-| `src/maria_cacau_assets/` | The package |
-
-`resources/` is the single source of truth: `force-include` ships it as `maria_cacau_assets/resources/` in the
-wheel.
-
-## How it is built
-
-`src/maria_cacau_assets/_generated.py` (the enums) is **generated and not committed**: run
-`python scripts/generate.py --language python` (CI runs exactly that, as an explicit step before the tests and the
-build). The build itself (hatchling + hatch-vcs) has no hook and `maria-cacau-assets` has no runtime
-dependency; `fonttools`, used by `scripts/generate.py` to read each font's family name, is in the `test` extra.
-
-The generator is split in two steps so other languages can reuse it: `scan(resources_dir)` returns a
-language-neutral catalog (kind, logical name, case name, relative path and, for fonts, the family),
-and `render_python(catalog)` writes the module. `python scripts/generate.py --json` prints the catalog.
-
-**Cross-language contract:** the same catalog will feed a future Swift module with the same names,
-exposing `path()`, `readBytes()` and `family`.
-
-## Development
+O repositório é público: só entra fonte cuja licença permite redistribuir.
 
 ```bash
+# Prepara o ambiente
 python -m venv .venv && source .venv/bin/activate
 pip install -e ".[test]"
+
+# Depois de pôr o arquivo na pasta: gera os nomes e roda os testes
 python scripts/generate.py --language python
-pytest                       # add -m "not slow" to skip the wheel build/install tests
+pytest
 ```
 
-The slow end-to-end test runs `scripts/generate.py` itself.
-An editable install resolves `path()` to the repository's `resources/` folder; an installed wheel
-resolves it to the packaged copy.
+## Autor
 
-### Git flow
-
-Trunk-based: short branches from `main`, squash merge with the PR title. The title carries the release
-type and drives the version: `[KTK-1][MINOR] Feature - Assets: text`
-(`MAJOR | MINOR | PATCH | NONE`, or the `no-version` label). Every PR links its evidence.
-CI and release come from [Maria-Cacau-Actions](https://github.com/Maria-Cacau/Maria-Cacau-Actions).
+<table>
+    <tr>
+        <td align="center">
+            <a href="https://github.com/Gui25Reis">
+                <img src="https://avatars1.githubusercontent.com/u/48360732" width="100px;" alt="Foto do Gui Reis no GitHub"/><br>
+                <sub>
+                    <b>Gui Reis</b>
+                </sub>
+            </a>
+        </td>
+    </tr>
+</table>
