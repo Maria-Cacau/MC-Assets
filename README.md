@@ -4,11 +4,13 @@
 ![Python](https://img.shields.io/badge/python-3.13+-blue?logo=python)
 [![License](https://img.shields.io/badge/license-CC%20BY--NC%204.0-brightgreen)](https://github.com/Maria-Cacau/MC-Assets/blob/main/LICENSE)
 
-Imagens, ícones e fontes da Maria Cacau num pacote Python, para todos os apps usarem os mesmos arquivos.
+Imagens, ícones e fontes da Maria Cacau num lugar só, para todos os projetos usarem os mesmos arquivos.
 
 <details>
 <summary>Índice</summary>
 
+- [Overview](#overview)
+- [Requisitos](#requisitos)
 - [Instalar](#instalar)
 - [Uso rápido](#uso-rápido)
 - [O que tem aqui](#o-que-tem-aqui)
@@ -16,9 +18,18 @@ Imagens, ícones e fontes da Maria Cacau num pacote Python, para todos os apps u
 
 </details>
 
-## Instalar
+## Overview
 
-Precisa do Python 3.13 ou mais novo. O pacote não instala mais nada.
+Este repositório é genérico: guarda só os arquivos, sem depender de linguagem. O código que dá acesso a eles é gerado no
+bootstrap, para cada linguagem ou tecnologia que usa os assets. Hoje, o Python.
+
+## Requisitos
+
+| Ferramenta | Versão |
+|---|---|
+| Python | 3.13 ou mais novo |
+
+## Instalar
 
 ```bash
 pip install maria-cacau-assets
