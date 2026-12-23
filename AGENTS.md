@@ -15,5 +15,6 @@
 - `scripts/generate.py`: `scan(resources_dir)` (catálogo neutro de linguagem: kind, name, case, path, family), `render_python(catalog)` e `--json`. Um futuro `render_swift` usa o mesmo catálogo. Linguagem desconhecida dá erro claro.
 - Nome do case: stem kebab-case em UPPER_SNAKE; se dois arquivos do mesmo enum têm o mesmo stem, todos ganham a extensão (`LOGO_ICONE_PNG`). Outra colisão ou identificador inválido faz o gerador falhar (quebra o build).
 - Novo asset: soltar o arquivo em `resources/` e rodar `python scripts/generate.py --language python`; nunca editar `_generated.py`.
+- Sem dependência do Qt: o pacote só entrega caminho e bytes. No app: `QFontDatabase.addApplicationFont(str(MCFont.CASCADIA_CODE.path()))`.
 - `path()` usa `importlib.resources`; em install editable o pacote vem de `src/` (sem a cópia empacotada) e cai para o `resources/` do repo.
 - Testes: `pip install -e ".[test]"`, `python scripts/generate.py --language python` e `pytest` (assumem `_generated.py` existente; `tests/test_generate.py` testa o gerador). O e2e, marcado `slow`, roda o `scripts/generate.py`, builda o wheel e instala em venv temporário; `-m "not slow"` pula.
