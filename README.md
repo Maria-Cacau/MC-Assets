@@ -1,6 +1,7 @@
 # MC-Assets
 
 [![Version](https://img.shields.io/pypi/v/maria-cacau-assets?label=version&color=orange)](https://pypi.org/project/maria-cacau-assets/)
+[![CI](https://img.shields.io/github/actions/workflow/status/Maria-Cacau/MC-Assets/release.yml?branch=main&event=push&label=CI)](https://github.com/Maria-Cacau/MC-Assets/actions/workflows/release.yml?query=branch%3Amain)
 ![Python](https://img.shields.io/badge/python-3.13+-blue?logo=python)
 [![License](https://img.shields.io/badge/license-CC%20BY--NC%204.0-brightgreen)](https://github.com/Maria-Cacau/MC-Assets/blob/main/LICENSE)
 
